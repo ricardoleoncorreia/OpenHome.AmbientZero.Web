@@ -35,7 +35,6 @@ import { toTemperatureTendencyPipe } from '../../../shared/pipes/temperatureTend
 import { SensorStatusComponent } from 'app/shared/components/sensor-status/sensor-status.component';
 import { NameUpdateRequest } from 'app/shared/models/name-update-request';
 import { SensorRenameModalComponent } from 'app/shared/components/sensor-rename-modal/sensor-rename-modal.component';
-import { TourTargetDirective } from 'app/core/components/onboarding/directives/tour-target.directive';
 
 const AUTO_REFRESH_MS = 20 * 60 * 1000;
 
@@ -53,7 +52,6 @@ const AUTO_REFRESH_MS = 20 * 60 * 1000;
     TranslocoModule,
     toTemperatureTendencyPipe,
     SensorStatusComponent,
-    TourTargetDirective,
   ],
   providers: [provideTranslocoScope({ scope: 'pages/sensor-list', alias: 'sensor-list' })],
   templateUrl: './sensor-list.component.html',
