@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 
 export class SensorListPage {
   readonly heading: Locator;
@@ -48,7 +49,7 @@ export class SensorListPage {
   }
 
   async rename(name: string, newName: string): Promise<void> {
-    await this.row(name).locator('[data-tour="sensor-edit"]').click();
+    await this.row(name).locator(tourTargetSelector(TourTarget.SensorEdit)).click();
     await this.renameDialog.getByRole('textbox').fill(newName);
     await this.renameDialog.getByRole('button', { name: 'Save' }).click();
   }

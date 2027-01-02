@@ -1,4 +1,4 @@
-import { TourTarget } from 'app/core/components/onboarding/models/tour-target';
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 import { ONBOARDING_ADVANCED_SETTINGS_TOUR_STEPS } from 'app/core/components/onboarding/steps/onboarding_advanced_settings_tour_steps';
 import { SensorInformationResponse } from 'app/shared/interfaces/sensor-information-response';
 
@@ -150,7 +150,7 @@ test.describe('Onboarding tour', () => {
 
       await tour.backButton.click();
 
-      await expect(page.locator('[data-tour="sensor-delete"]').first()).toHaveClass(
+      await expect(page.locator(tourTargetSelector(TourTarget.SensorDelete)).first()).toHaveClass(
         /driver-active-element/,
       );
     });

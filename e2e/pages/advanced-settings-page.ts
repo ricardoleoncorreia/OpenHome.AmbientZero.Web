@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { TourTarget, tourTargetSelector } from 'app/core/components/onboarding/models/tour-target';
 
 export type AdvancedSettingsTab =
   | 'General'
@@ -35,7 +36,7 @@ export class AdvancedSettingsPage {
     this.accessPointPasswordField = main.getByRole('textbox', { name: 'Access Point Password' });
     this.accessPointSecurityField = main.getByRole('combobox', { name: 'AccessPoint Security' });
     this.protectionField = main
-      .locator('[data-tour="advanced-settings-application-security-section"]')
+      .locator(tourTargetSelector(TourTarget.AdvancedSettingsApplicationSecuritySection))
       .getByRole('combobox');
     this.systemStatusHeadings = main.getByRole('heading', { level: 2 });
   }
